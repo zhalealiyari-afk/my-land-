@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лендинг с двумя кнопками</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-image: url('https://image2url.com/images/1762295505741-5877c938-5757-45aa-99de-8441e1a4a4ab.jpeg');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+      position: relative;
+      color: white;
+    }
+
+    /* === Блок с текстом === */
+    .text-block {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      max-width: 600px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .text-block h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    .text-block p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* === Кнопки === */
+    a.button {
+      text-decoration: none;
+      background-color: #0088cc;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      position: absolute;
+      transition: background-color 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 20px rgba(0, 136, 204, 0.4);
+      animation: pulseGlow 2s infinite ease-in-out;
+      white-space: nowrap;
+    }
+
+    /* === Пульсирующее свечение === */
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 10px rgba(0, 136, 204, 0.3), 0 0 20px rgba(0, 136, 204, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 25px rgba(0, 136, 255, 0.7), 0 0 45px rgba(0, 136, 255, 0.5);
+      }
+      100% {
+        box-shadow: 0 0 10px rgba(0, 136, 204, 0.3), 0 0 20px rgba(0, 136, 204, 0.2);
+      }
+    }
+
+    a.button:hover {
+      background-color: #007ab8;
+      box-shadow: 0 0 30px rgba(0, 160, 255, 0.8), 0 0 60px rgba(0, 160, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Блок с текстом -->
+  <div class="text-block">
+    <h1>Добро пожаловать!</h1>
+    <p>ВЕсли вы умеете поддерживать разговор, чувствуете людей и хотите стабильный доход — эта вакансия для вас.</p>
+  </div>
+
+  <!-- Первая кнопка -->
+  <a class="button btn1" href="https://t.me/work_inf_chanel" target="_blank">
+    Наш телеграм
+  </a>
+
+  <!-- Вторая кнопка -->
+  <a class="button btn2" href="https://t.me/+Md1SzHXnITU1ZTJi" target="_blank">
+    Частые вопросы
+  </a>
+
+  <script>
+    // === ⚙️ Настройки положения кнопок ===
+    const btn1 = document.querySelector('.btn1');
+    const btn2 = document.querySelector('.btn2');
+
+    // Первая кнопка — по центру
+    const btn1Top = 30;
+    const btn1Left = 15;
+    const btn1Centered = true;
+
+    // Вторая кнопка — ниже
+    const btn2Top = 30;
+    const btn2Left = 85;
+    const btn2Centered = true;
+
+    // Функция для применения позиции
+    function positionButton(btn, top, left, centered) {
+      btn.style.top = top + '%';
+      btn.style.left = left + '%';
+      btn.style.transform = centered ? 'translate(-50%, -50%)' : 'none';
+    }
+
+    // Применяем позиции
+    positionButton(btn1, btn1Top, btn1Left, btn1Centered);
+    positionButton(btn2, btn2Top, btn2Left, btn2Centered);
+  </script>
+
+</body>
+</html>
